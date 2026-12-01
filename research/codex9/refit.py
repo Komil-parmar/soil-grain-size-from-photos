@@ -1,3 +1,5 @@
+# NOTE (added for the release): imported as a library by factor.py and decision.py. Running it directly writes
+# fit.json, approximate.npz and *_seeds.npz, which were exploratory and are not part of this repository.
 """CPU-only conditioning of a photo-based grading prior on eight completed CSVs."""
 from __future__ import annotations
 

@@ -1,14 +1,20 @@
 """Stage 3: assemble the final submission (v15) from the stage-1 and stage-2 outputs.
 
-Inputs (all produced by code in this repository, see README):
+Inputs:
   research/codex9/candidate_private_median.csv  stage 1 scenario model (this file was submitted as v11)
   research/opus7/sand_rows.csv                  stage 2 second sand set (7 sands)
-  research/gravel/rows.csv                      stage 0 full-tray stone measurement (F2, F6.3, F20 per private sand)
+  research/gravel/rows.csv                      stage 0 stone measurement; only the KK 2-2 row is used, and its values
+                                                are a judgement (see README, "Disclosure")
 
 Steps, in the order they were applied during the competition:
-  v12/v13  sands = per-sieve mean of the two sand sets; Lidl row = 0/32 base-course curve (see LIDL below)
-  v14      the six private sands' median grain size x 0.985 (shift inside the sand band, ends fixed)
-  v15      Kleinkummerfeld 2-2 coarse end from the stone measurement, finer sieves rescaled to the new F(2 mm)
+  1. sands = per-sieve mean of the two sand sets (rounded half up to 4 decimals)
+  2. Lidl row = the hand-set 0/32 base-course curve below
+  3. the six sands we believed private: median grain size x 0.985 (shift inside the sand band, ends fixed)
+  4. Kleinkummerfeld 2-2: coarse end set from the stone measurement, finer sieves rescaled to the new F(2 mm)
+
+The committed submission_v12/v13/v14 files are snapshots from the competition, not outputs of this script:
+v12 = v11 with the stage-2 sand rows alone and Lidl F(0.2)/F(0.63) = 10/16; v13 = steps 1-2 (Lidl 9/14.5);
+v14 = steps 1-3; v15 = steps 1-4.
 
 Run from the repository root:  python build_v15.py [--out submission_rebuilt.csv]
 """
@@ -23,12 +29,13 @@ PRIVATE_SANDS = ["HPC_Airbus BS10-4bis7", "HPC_Airbus BS12-5bis8", "HPC_Kleinkum
 LIDL_ID = "HPC_Testfeld Lidl WHV"
 STONES_ID = "HPC_Kleinkummerfeld 2-2"
 
-# Lidl car park: largest intermediate axes 32-36 mm -> 0/32 crushed-rock base course. The curve is placed inside that
-# product's grading band. These numbers are a judgement, not a model output: research/fable7 (0/32 identification),
-# a geotechnical prior, and the red-team correction of F(0.2), F(0.63) in research/fable8/redteam.md.
+# Lidl car park: a crushed-rock road base. Hand-set curve, not a model output. Agents read the largest stones off the
+# test photos and disagreed (fable7: intermediate axes 32-36 mm, so 0/32; fable6: 30-40 mm, so 0/45; fable8: about
+# 37 x 43 mm). We chose 0/32 and placed the curve inside that product's grading band, using a Gemini text prior and the
+# red-team correction of F(0.2), F(0.63) in research/fable8/redteam.md.
 LIDL = [0.0, 0.2, 1.0, 5.5, 9.0, 14.5, 25.0, 38.5, 70.0, 100.0, 100.0]
 
-D50_FACTOR = 0.985          # research/debate/defender.md: 1.5 % finer had the smallest worst-case loss
+D50_FACTOR = 0.985          # research/debate/defender.md: 1.5 % finer had the smallest worst-case loss (judgement)
 L2, L63 = np.log10(0.2), np.log10(0.63)
 
 
