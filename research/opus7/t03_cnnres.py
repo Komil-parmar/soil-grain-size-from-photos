@@ -1,0 +1,18 @@
+import pandas as pd, numpy as np
+R = __import__("os").environ.get("SOIL_ROOT", ".")
+D=pd.read_csv(f'{R}/research/opus7/edgesharp.csv'); ss=D[D.src=='ss_hf'].copy(); ss['id']=ss.id.astype(float).astype(int); ss=ss.groupby('id').agg(es=('es','median'))
+o=pd.read_csv(f'{R}/research/opus5/cnn_oof_c.csv')
+T=pd.read_parquet(f'{R}/research/opus5/tiles.parquet').set_index('tid')
+o['d50']=T.loc[o.tid,'d50'].values; o['site']=T.loc[o.tid,'site'].values
+s=o.groupby('sample').agg(p=('ld50px','mean'),d50=('d50','first'),site=('site','first'))
+s['pred']=10**s.p/19.525; s['r']=np.log10(s.pred/s.d50); s=s.join(ss.es)
+b=np.polyfit(np.log10(s.d50),s.es,1); s['esr']=s.es-np.polyval(b,np.log10(s.d50)); print('es~logd50',b.round(3))
+s['q']=pd.qcut(s.esr,3,labels=['sharp','mid','blurry'])
+f=lambda x: np.sqrt((x**2).mean())
+print('all'); print(s.groupby('q').r.agg(['mean',f,'size']).round(3))
+m=(s.d50>0.25)&(s.d50<0.6)
+print('d50 0.25-0.6'); print(s[m].groupby('q').r.agg(['mean',f,'size']).round(3))
+print('slope', np.polyfit(np.log10(s.d50),np.log10(s.pred),1).round(3), 'corr', np.corrcoef(np.log10(s.d50),np.log10(s.pred))[0,1].round(3))
+print('slope 0.25-0.6', np.polyfit(np.log10(s.d50[m]),np.log10(s.pred[m]),1).round(3), 'corr', np.corrcoef(np.log10(s.d50[m]),np.log10(s.pred[m]))[0,1].round(3))
+print('named sites vs tiles set:', s.groupby(s.site.str.startswith('tiles')).r.agg(['mean',f,'size']).round(3))
+s.to_csv(f'{R}/research/opus7/cnn_c_oof_samples.csv')

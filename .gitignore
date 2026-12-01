@@ -1,0 +1,12 @@
+# competition data (not redistributable) and SandSnap images
+sample_submission.csv
+Test_All_Photos/
+Training-All_Photos_updated/
+Training_labels_updated.csv
+ppm_updated.csv
+ext/
+cache/
+# outputs of reproduce.py
+submission_rebuilt.csv
+research/codex9/decisions.json
+__pycache__/

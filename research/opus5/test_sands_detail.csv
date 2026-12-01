@@ -1,0 +1,8 @@
+soil,d50,d50_lo,d50_hi,sigma,sigma_lo,sigma_hi,method,O,CNN,E,members,s_O,logsd,v5_d50_approx,v5_sigma_approx
+Airbus BS10-4bis7,0.352,0.28,0.444,0.2,0.136,0.264,"geomean(CNN, median(O_tc, cellpose/rf, cp_small/rf, cp_small/gbm))",0.349,0.356,0.349,0.361 / 0.347 / 0.351 / 0.346,0.136,0.078,0.331,0.215
+Airbus BS12-5bis8,0.299,0.237,0.377,0.2,0.136,0.264,"geomean(CNN, median(O_tc, cellpose/rf, cp_small/rf, cp_small/gbm))",0.315,0.279,0.32,0.326 / 0.321 / 0.319 / 0.299,0.146,0.079,0.274,0.234
+Airbus BS6-3,0.343,0.272,0.433,0.268,0.204,0.332,"geomean(CNN, median(O_tc, cellpose/rf, cp_small/rf, cp_small/gbm))",0.323,0.33,0.357,0.335 / 0.353 / 0.361 / 0.369,0.238,0.079,0.301,0.282
+Kleinkummerfeld 18-3,0.348,0.275,0.441,0.234,0.169,0.298,"geomean(CNN, median(O_tc, cellpose/rf, cp_small/rf, cp_small/gbm))",0.331,0.314,0.387,0.342 / 0.382 / 0.391 / 0.431,0.204,0.08,0.317,0.255
+Kleinkummerfeld 2-2,0.405,0.304,0.539,0.202,0.138,0.266,"geomean(CNN, O_tc); Cellpose-feature models skipped (coverage above SandSnap p95)",0.406,0.39,0.42,0.420 / 0.499 / 0.480 / 0.563,0.172,0.097,0.389,0.234
+Kleinkummerfeld 2-3,0.536,0.403,0.713,0.2,0.136,0.264,"geomean(CNN, O_tc); Cellpose-feature models skipped (coverage above SandSnap p95)",0.508,0.547,0.526,0.526 / 0.489 / 0.477 / 0.513,0.146,0.097,0.494,0.232
+Kleinkummerfeld 9-4,0.375,0.296,0.476,0.211,0.147,0.275,"geomean(CNN, median(O_tc, cellpose/rf, cp_small/rf, cp_small/gbm))",0.381,0.353,0.398,0.395 / 0.377 / 0.402 / 0.426,0.181,0.081,0.365,0.259

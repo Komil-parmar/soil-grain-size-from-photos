@@ -1,0 +1,8 @@
+soil,d50,d50_lo,d50_hi,sigma,sigma_lo,sigma_hi,method
+Airbus BS10-4bis7,0.352,0.28,0.444,0.2,0.136,0.264,"geomean(CNN, median(O_tc, cellpose/rf, cp_small/rf, cp_small/gbm))"
+Airbus BS12-5bis8,0.299,0.237,0.377,0.2,0.136,0.264,"geomean(CNN, median(O_tc, cellpose/rf, cp_small/rf, cp_small/gbm))"
+Airbus BS6-3,0.343,0.272,0.433,0.268,0.204,0.332,"geomean(CNN, median(O_tc, cellpose/rf, cp_small/rf, cp_small/gbm))"
+Kleinkummerfeld 18-3,0.348,0.275,0.441,0.234,0.169,0.298,"geomean(CNN, median(O_tc, cellpose/rf, cp_small/rf, cp_small/gbm))"
+Kleinkummerfeld 2-2,0.405,0.304,0.539,0.202,0.138,0.266,"geomean(CNN, O_tc); Cellpose-feature models skipped (coverage above SandSnap p95)"
+Kleinkummerfeld 2-3,0.536,0.403,0.713,0.2,0.136,0.264,"geomean(CNN, O_tc); Cellpose-feature models skipped (coverage above SandSnap p95)"
+Kleinkummerfeld 9-4,0.375,0.296,0.476,0.211,0.147,0.275,"geomean(CNN, median(O_tc, cellpose/rf, cp_small/rf, cp_small/gbm))"

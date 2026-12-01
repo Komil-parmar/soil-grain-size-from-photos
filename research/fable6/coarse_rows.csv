@@ -1,0 +1,10 @@
+sample_id,0.002,0.0063,0.02,0.063,0.2,0.63,2,6.3,20,63,200,hypothesis,prob
+HPC_Audorfring,7,13,25,44,64,80,88.5,93,96,100,100,best: sandy till with dried clods and a few real pebbles,0.50
+HPC_Audorfring,10,18,32,54,74,88,93,96.5,98.5,100,100,alt_finer: silt/clay-rich till (Gemini / median of crumbly train soils),0.30
+HPC_Audorfring,3,8,16,27,40,52,65,78,90,100,100,alt_gravelly: many lumps are coated stones (H037/H038 type),0.12
+HPC_Muenster_BS6_9_0-10m,0,0,0,1.5,2.5,4,7.5,12.5,27,83,100,best: clean cobbly gravel in a one-stone-deep layer; one cobble retained on 63 mm,0.55
+HPC_Muenster_BS6_9_0-10m,0,0,0,2,4,7.5,13,20,36,90,100,alt_finer: sand and fine gravel hidden under the cobbles,0.25
+HPC_Muenster_BS6_9_0-10m,0,0,0,1,1.8,3,5,9,19,75,100,alt_coarser: mass dominated by cobbles; two cobbles retained on 63 mm,0.17
+HPC_Testfeld Lidl WHV,0.5,1.2,2.7,6,9.5,15,23.5,35,65,100,100,best: 0/45 crushed-rock base course close to a Fuller curve,0.55
+HPC_Testfeld Lidl WHV,0.8,1.8,3.5,7.5,12,18.5,28,42,73,100,100,alt_finer: more matrix hidden below the surface stones,0.25
+HPC_Testfeld Lidl WHV,0,0,0,3.5,6,9.5,16,26,55,100,100,alt_coarser: stone-rich and sieve-only fines convention,0.20

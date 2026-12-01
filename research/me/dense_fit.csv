@@ -1,0 +1,8 @@
+soil,n_grains,photos,d50_dense,d50_photos,ci80,sigma_fit,sigma_cal
+Airbus BS10-4bis7,1860,3,0.349,"[np.float64(0.381), np.float64(0.349), np.float64(0.324)]","(np.float64(0.341), np.float64(0.357))",0.136,0.184
+Airbus BS12-5bis8,463,3,0.315,"[np.float64(0.315), np.float64(0.321), np.float64(0.312)]","(np.float64(0.305), np.float64(0.331))",0.146,0.194
+Airbus BS6-3,957,3,0.323,"[np.float64(0.36), np.float64(0.323), np.float64(0.29)]","(np.float64(0.306), np.float64(0.352))",0.238,0.286
+Kleinkummerfeld 18-3,899,3,0.331,"[np.float64(0.308), np.float64(0.331), np.float64(0.378)]","(np.float64(0.31), np.float64(0.372))",0.204,0.252
+Kleinkummerfeld 2-2,3158,3,0.406,"[np.float64(0.406), np.float64(0.41), np.float64(0.38)]","(np.float64(0.383), np.float64(0.416))",0.172,0.22
+Kleinkummerfeld 2-3,3195,3,0.508,"[np.float64(0.508), np.float64(0.513), np.float64(0.492)]","(np.float64(0.495), np.float64(0.516))",0.146,0.194
+Kleinkummerfeld 9-4,1446,3,0.381,"[np.float64(0.381), np.float64(0.293), np.float64(0.476)]","(np.float64(0.359), np.float64(0.402))",0.181,0.229

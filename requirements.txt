@@ -1,0 +1,13 @@
+# Stages 1-3 (reproduce.py). Tested with Python 3.14 on Windows 11.
+numpy==2.4.6
+scipy==1.17.1
+pandas==2.3.3
+
+# Stage 0 only (measurements on the photos; needs a CUDA GPU)
+# cellpose==4.2.1
+# torch==2.10.0
+# opencv-python==4.13.0
+# scikit-image==0.26.0
+# scikit-learn==1.8.0
+# pillow==12.2.0
+# pyarrow==23.0.1
